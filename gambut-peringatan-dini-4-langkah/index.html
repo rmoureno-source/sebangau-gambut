@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peringatan Dini 4 Langkah – Kebakaran Gambut Sabangau</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Peringatan Dini 4 Langkah</h1>
+  <p>Risiko kebakaran lahan gambut Sabangau, 4 hari ke depan</p>
+  <nav>
+    <button data-tab="warn" class="on">Peringatan</button>
+    <button data-tab="data">Data &amp; Imputasi</button>
+    <button data-tab="eval">Evaluasi</button>
+    <button data-tab="meto">Metodologi</button>
+  </nav>
+</header>
+<main>
+  <section id="warn" class="tab on">
+    <div id="banner"></div>
+    <h2>Linimasa risiko</h2>
+    <div id="timeline"></div>
+    <h2>Muka air tanah: 60 hari terakhir + proyeksi</h2>
+    <div id="chartWarn" class="card"></div>
+    <h2>Aturan klasifikasi risiko</h2>
+    <div class="card" id="rules"></div>
+  </section>
+
+  <section id="data" class="tab">
+    <div class="row">
+      <label>Variabel
+        <select id="selVar">
+          <option value="wt">Muka air tanah</option>
+          <option value="sm">Kelembapan tanah</option>
+          <option value="rf">Curah hujan</option>
+          <option value="tp">Suhu</option>
+        </select></label>
+      <label>Metode imputasi
+        <select id="selMethod">
+          <option value="auto">Otomatis (terbaik)</option>
+          <option value="linear">Interpolasi linier</option>
+          <option value="ma">Rata-rata bergerak</option>
+          <option value="spline">Spline kubik</option>
+        </select></label>
+    </div>
+    <p id="methodInfo" class="note"></p>
+    <div class="card" id="chartData"></div>
+    <p class="legend"><span class="k b"></span>data asli <span class="k o"></span>hasil imputasi <span class="k g"></span>hari data hilang</p>
+    <h2>Tabel data</h2>
+    <p class="note">Sel oranye bertanda * adalah data hilang yang diisi imputasi.</p>
+    <div class="scroll"><table id="tbl"></table></div>
+  </section>
+
+  <section id="eval" class="tab">
+    <div class="row">
+      <label>Variabel
+        <select id="evVar">
+          <option value="wt">Muka air tanah</option>
+          <option value="sm">Kelembapan tanah</option>
+          <option value="rf">Curah hujan</option>
+          <option value="tp">Suhu</option>
+        </select></label>
+      <label>Seed acak <input id="seed" type="number" value="42"></label>
+      <button id="btnEval">Jalankan ulang</button>
+    </div>
+    <p class="note">Sekitar 10% nilai yang diketahui disembunyikan secara acak, diimputasi, lalu dibandingkan dengan nilai sebenarnya. Hasil adalah rata-rata 30 pengulangan.</p>
+    <div class="scroll"><table id="evTbl"></table></div>
+    <p id="evBest" class="note"></p>
+  </section>
+
+  <section id="meto" class="tab">
+    <div class="card prose" id="metoText"></div>
+  </section>
+</main>
+<footer>Bukan alat peringatan resmi. Proyek UAS Sistem Informasi Kehutanan, TRPL Polnes.</footer>
+<script src="app.js"></script>
+</body>
+</html>
